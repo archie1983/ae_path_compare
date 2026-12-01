@@ -71,6 +71,14 @@ class PathCompare:
 		"""
 		return self.encoder.encode_potentially_ambiguous_batch(imgs_to_encode)
 
+	def get_embeddings_normalized(self, imgs_to_encode):
+		'''
+		No mean- just normalization. This is useful for single images presented as a list: [img]
+		:param imgs_to_encode:
+		:return:
+		'''
+		return self.encoder.encode_batch_normalized(imgs_to_encode)
+
 	def get_mean_path_embedding_with_odds_filtered(self, imgs_to_encode):
 		return self.encoder.encode_potentially_ambiguous_batch_mean(imgs_to_encode)
 
